@@ -161,7 +161,7 @@ describe.skipIf(!distReady)('home sections (Task 8)', () => {
       expect(h).toContain(siteConfig.contact.email);
       expect(h).not.toContain('contact-placeholder');
     } else {
-      // publication blocker state: placeholder note, no mailto anywhere
+      // email-null state: placeholder note, no mailto anywhere
       expect(h).toContain('contact-placeholder');
       expect(h).toContain(esc(home.contact.placeholder));
       expect(h).not.toContain('mailto:');
