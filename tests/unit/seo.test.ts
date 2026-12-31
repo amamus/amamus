@@ -6,13 +6,13 @@ describe('pageTitle', () => {
     expect(pageTitle(undefined)).toBe('amamus iocum');
   });
   it('appends the brand name after the page title', () => {
-    expect(pageTitle('Impressum')).toBe('Impressum · amamus iocum');
+    expect(pageTitle('Example')).toBe('Example · amamus iocum');
   });
 });
 
 describe('canonical', () => {
   it('builds the absolute canonical URL for a path', () => {
-    expect(canonical('/impressum/')).toBe('https://amamus.net/impressum/');
+    expect(canonical('/example/')).toBe('https://amamus.net/example/');
   });
 });
 

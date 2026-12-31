@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { withBase } from '../../src/utils/paths';
 
-const PAGES = ['/', '/impressum/', '/datenschutz/', '/404.html'].map((p) => withBase(p));
+const PAGES = ['/', '/404.html'].map((p) => withBase(p));
 
 test.describe('internal links', () => {
   for (const route of PAGES) {

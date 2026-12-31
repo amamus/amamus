@@ -10,7 +10,7 @@
  *   - canonical / Open Graph URLs point at the production origin;
  *   - every referenced stylesheet, script, font and icon actually loads with
  *     HTTP 200 AND an appropriate MIME type (not just any 200);
- *   - the legal pages, sitemap and robots.txt are reachable and consistent.
+ *   - the sitemap and robots.txt are reachable and consistent.
  *
  * Bounded retries accommodate GitHub Pages deployment propagation: the whole
  * check suite is retried up to SMOKE_ATTEMPTS times (default 10) with
@@ -124,17 +124,7 @@ async function checkOnce() {
     }
   }
 
-  // 5. Legal pages, sitemap, robots.
-  for (const path of ['/impressum/', '/datenschutz/']) {
-    try {
-      const res = await fetchOk(`${ORIGIN}${path}`);
-      if (res.status !== 200) problems.push(`GET ${path} -> ${res.status} (expected 200)`);
-      else if (!res.contentType.startsWith('text/html')) problems.push(`GET ${path} content-type ${res.contentType}`);
-    } catch (err) {
-      problems.push(`GET ${path} failed: ${err.message}`);
-    }
-  }
-
+  // 5. Sitemap and robots (the site is a single page plus the 404).
   try {
     const sitemap = await fetchOk(`${ORIGIN}/sitemap.xml`);
     if (sitemap.status !== 200) problems.push(`GET /sitemap.xml -> ${sitemap.status}`);
