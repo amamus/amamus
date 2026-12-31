@@ -11,11 +11,17 @@ describe.skipIf(!distReady)('smoke build output', () => {
     expect(existsSync('dist/index.html')).toBe(true);
     expect(readFileSync('dist/index.html', 'utf8')).toContain('amamus iocum');
   });
-  it('asset URLs are prefixed with the configured base', () => {
+  it('asset URLs are prefixed with the configured base and built assets live under _astro/', () => {
     const html = readFileSync('dist/index.html', 'utf8');
     // any src/href to local assets must start with the configured base
     const localRefs = [...html.matchAll(/(?:src|href)="(\/(?!\/)[^"]*)"/g)].map((m) => m[1] ?? '');
     expect(localRefs.length).toBeGreaterThan(0);
     for (const ref of localRefs) expect(ref.startsWith(siteConfig.base)).toBe(true);
+    // meaningful at base '/': built CSS/JS/font assets are referenced from
+    // the root-level _astro/ directory (the 2026-12-31 incident had them
+    // under a stale /amamus/ prefix that 404'd in production)
+    const builtAssetRefs = localRefs.filter((ref) => ref.includes('/_astro/'));
+    expect(builtAssetRefs.length).toBeGreaterThan(0);
+    for (const ref of builtAssetRefs) expect(ref.startsWith(`${siteConfig.base}_astro/`)).toBe(true);
   });
 });
