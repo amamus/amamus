@@ -14,12 +14,12 @@ const distReady = existsSync('dist/index.html');
 describe.skipIf(!distReady)('BaseLayout head', () => {
   const html = () => readFileSync('dist/index.html', 'utf8');
 
-  it('has lang, title, description, canonical under /amamus/', () => {
+  it('has lang, title, description, canonical at the domain root', () => {
     const h = html();
     expect(h).toContain('<html lang="en"');
     expect(h).toContain('<title>amamus iocum</title>');
     expect(h).toMatch(/<meta name="description" content="[^"]+"/);
-    expect(h).toContain('<link rel="canonical" href="https://amamus.github.io/amamus/"');
+    expect(h).toContain(`<link rel="canonical" href="${siteConfig.siteUrl}/"`);
   });
 
   it('has charset, viewport, robots and theme-color', () => {
@@ -35,8 +35,8 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
     expect(h).toContain('property="og:title"');
     expect(h).toContain('property="og:description"');
     expect(h).toContain('property="og:type" content="website"');
-    expect(h).toContain('property="og:url" content="https://amamus.github.io/amamus/"');
-    expect(h).toContain('property="og:image" content="https://amamus.github.io/amamus/og-image.png"');
+    expect(h).toContain(`property="og:url" content="${siteConfig.siteUrl}/"`);
+    expect(h).toContain(`property="og:image" content="${siteConfig.siteUrl}/og-image.png"`);
     expect(h).toContain('property="og:locale" content="en_US"');
     expect(h).toContain(`property="og:site_name" content="${siteConfig.name}"`);
     expect(h).toContain('name="twitter:card" content="summary_large_image"');
@@ -117,7 +117,7 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
     const h = html();
     // capture the host only (not the path) of every absolute src/href
     const refs = [...h.matchAll(/(?:src|href)="(https?:)?\/\/([^/"]+)"/g)].map((m) => m[2] ?? '');
-    for (const host of refs) expect(host).toBe('amamus.github.io');
+    for (const host of refs) expect(host).toBe(new URL(siteConfig.siteUrl).host);
   });
 });
 
@@ -197,7 +197,7 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     expect(h).toContain('PUBLICATION BLOCKER');
     expect(h).toContain('legal-blocker');
     expect(h).toContain('legal-draft-banner');
-    expect(h).toContain('href="https://amamus.github.io/amamus/impressum/"');
+    expect(h).toContain(`href="${siteConfig.siteUrl}/impressum/"`);
     // footer legal links are wired on the legal pages too
     expect(h).toContain(`href="${withBase('/impressum/')}"`);
     expect(h).toContain(`href="${withBase('/datenschutz/')}"`);
@@ -208,7 +208,7 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     const h = read('dist/datenschutz/index.html');
     expect(h).toContain('<html lang="de"');
     expect(h).toContain('legal-draft-banner');
-    expect(h).toContain('href="https://amamus.github.io/amamus/datenschutz/"');
+    expect(h).toContain(`href="${siteConfig.siteUrl}/datenschutz/"`);
     // factual statements true of this site
     expect(h).toContain('GitHub Pages');
   });
@@ -227,12 +227,12 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     expect(missing).toBeGreaterThan(0); // page is still a draft until all fields are filled
   });
 
-  it('dist/404.html exists, is noindex and links back to /amamus/', () => {
+  it('dist/404.html exists, is noindex and links back to the home page', () => {
     expect(existsSync('dist/404.html')).toBe(true);
     const h = read('dist/404.html');
     expect(h).toContain('This page wandered off.');
     expect(h).toContain('noindex,follow');
-    expect(h).toContain(`href="${withBase('/')}"`); // /amamus/
+    expect(h).toContain(`href="${withBase('/')}"`); // site root
   });
 
   it('dist/sitemap.xml is valid XML with exactly the 3 absolute URLs', () => {
@@ -244,9 +244,9 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs.sort()).toEqual(
       [
-        'https://amamus.github.io/amamus/',
-        'https://amamus.github.io/amamus/impressum/',
-        'https://amamus.github.io/amamus/datenschutz/',
+        `${siteConfig.siteUrl}/`,
+        `${siteConfig.siteUrl}/impressum/`,
+        `${siteConfig.siteUrl}/datenschutz/`,
       ].sort()
     );
     expect(new Set(locs).size).toBe(3); // no duplicates
@@ -256,10 +256,11 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     }
   });
 
-  it('dist/robots.txt contains the Sitemap line for the /amamus/ base', () => {
+  it('dist/robots.txt is generated from the site config', () => {
     expect(existsSync('dist/robots.txt')).toBe(true);
     const robots = read('dist/robots.txt');
     expect(robots).toContain('User-agent: *');
-    expect(robots).toContain('Sitemap: https://amamus.github.io/amamus/sitemap.xml');
+    expect(robots).toContain('Allow: /');
+    expect(robots).toContain(`Sitemap: ${siteConfig.siteUrl}/sitemap.xml`);
   });
 });

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { withBase } from '../../src/utils/paths';
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -14,7 +15,7 @@ const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 // axe reports false-positive color-contrast on the mid-fade state).
 test.use({ bypassCSP: true, reducedMotion: 'reduce' });
 
-const ROUTES = ['/amamus/', '/amamus/impressum/', '/amamus/datenschutz/', '/amamus/404.html'];
+const ROUTES = ['/', '/impressum/', '/datenschutz/', '/404.html'].map((p) => withBase(p));
 
 test.describe('axe-core WCAG 2.2 AA', () => {
   for (const route of ROUTES) {

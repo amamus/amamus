@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
+import { siteConfig } from '../../src/config/site.config';
 
 // Build-output tests are skipped on fresh clones (no dist/) so plain
 // `npm test` passes; run `npm run test:build` to build first, then test.
@@ -10,10 +11,11 @@ describe.skipIf(!distReady)('smoke build output', () => {
     expect(existsSync('dist/index.html')).toBe(true);
     expect(readFileSync('dist/index.html', 'utf8')).toContain('amamus iocum');
   });
-  it('asset URLs are prefixed with the /amamus/ base', () => {
+  it('asset URLs are prefixed with the configured base', () => {
     const html = readFileSync('dist/index.html', 'utf8');
-    // any src/href to local assets must start with /amamus/
+    // any src/href to local assets must start with the configured base
     const localRefs = [...html.matchAll(/(?:src|href)="(\/(?!\/)[^"]*)"/g)].map((m) => m[1] ?? '');
-    for (const ref of localRefs) expect(ref.startsWith('/amamus/')).toBe(true);
+    expect(localRefs.length).toBeGreaterThan(0);
+    for (const ref of localRefs) expect(ref.startsWith(siteConfig.base)).toBe(true);
   });
 });

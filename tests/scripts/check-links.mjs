@@ -3,7 +3,8 @@
  * check-links.mjs — static link checker for the built site.
  *
  * Crawls every .html file under dist/, extracts all href/src attributes, and:
- *   - resolves internal references against the Astro `base` ('/amamus/')
+ *   - resolves internal references against the Astro `base` (read from the
+ *     single source of truth, src/config/site.config.ts; currently '/')
  *     and fails if the target file does not exist in dist/
  *     ('/' -> index.html, '/x/' -> x/index.html, '/x' -> x.html or x/index.html,
  *     relative refs resolve against the containing HTML file);
