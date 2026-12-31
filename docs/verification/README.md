@@ -1,6 +1,8 @@
 # Verification evidence
 
-Committed artifacts from the latest verification runs (captured **2026-11-22**, branch `feat/amamus-website`, HEAD at the time: `1fd0218`). Regenerate any of them with the commands below — every command exists in `package.json`.
+Committed artifacts from the latest verification runs. **Latest capture: 2026-12-31** (branch `fix/custom-domain-amamus-net`, root-path build for `https://amamus.net`): fresh `axe-*.json` (routes now `/`, `/impressum/`, `/datenschutz/`, `/404.html` — the home-route slug is empty, e.g. `axe-chromium-desktop--.json`), fresh `lighthouse-2026-12-31T21-00-59-978Z-*` reports (100/100/96/100 on all routes), and regenerated viewport screenshots confirming the design at the domain root. The 2026-11-22 artifacts below are kept as historical evidence of the project-URL era. Regenerate any of them with the commands below — every command exists in `package.json`.
+
+Previous capture: **2026-11-22**, branch `feat/amamus-website`, HEAD at the time: `1fd0218`.
 
 ## axe-core accessibility reports — `axe-*.json` (12 files)
 
