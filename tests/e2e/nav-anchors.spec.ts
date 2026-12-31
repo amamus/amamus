@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { withBase } from '../../src/utils/paths';
 
 /**
  * Task 8 — desktop anchor navigation. Clicking each link in the main nav must
@@ -23,7 +24,7 @@ test.describe('nav anchor scrolling', () => {
 
   for (const item of NAV) {
     test(`"${item.label}" sets ${item.hash} and shows the section heading below the header`, async ({ page }) => {
-      await page.goto('/amamus/');
+      await page.goto(withBase('/'));
       await page
         .getByRole('navigation', { name: 'Main' })
         .getByRole('link', { name: item.label })

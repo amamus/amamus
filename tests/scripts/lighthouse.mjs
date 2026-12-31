@@ -12,7 +12,7 @@
  * Usage: npm run build && npm run audit:lighthouse
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import lighthouse from 'lighthouse';
@@ -22,10 +22,14 @@ const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const OUT_DIR = join(ROOT, 'docs/verification');
 const PORT = 4321;
 const BASE_URL = `http://localhost:${PORT}`;
+// Base path comes from the single source of truth (src/config/site.config.ts),
+// same regex-read pattern as tests/scripts/check-links.mjs.
+const siteConfigSrc = readFileSync(join(ROOT, 'src/config/site.config.ts'), 'utf8');
+const BASE = (siteConfigSrc.match(/base:\s*'([^']+)'/)?.[1]) ?? '/';
 const ROUTES = [
-  { path: '/amamus/', slug: 'home' },
-  { path: '/amamus/impressum/', slug: 'impressum' },
-  { path: '/amamus/datenschutz/', slug: 'datenschutz' },
+  { path: `${BASE}`, slug: 'home' },
+  { path: `${BASE}impressum/`, slug: 'impressum' },
+  { path: `${BASE}datenschutz/`, slug: 'datenschutz' },
 ];
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 const TARGETS = { performance: 95, accessibility: 100, 'best-practices': 95, seo: 95 };
@@ -67,7 +71,7 @@ async function main() {
   const summary = [];
 
   try {
-    await waitForServer(`${BASE_URL}/amamus/`);
+    await waitForServer(`${BASE_URL}${BASE}`);
     console.log('lighthouse: preview server ready');
 
     // 2. Launch Chromium (Playwright's build) for Lighthouse to drive.

@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { withBase } from '../../src/utils/paths';
 
 test('hero renders approved copy and snail', async ({ page }) => {
-  await page.goto('/amamus/');
+  await page.goto(withBase('/'));
   await expect(page.getByRole('heading', { level: 1, name: 'Life is too short for short-term thinking.' })).toBeVisible();
   await expect(page.getByText(/We build digital products, invest in promising ideas/)).toBeVisible();
   const snail = page.locator('.hero-snail svg');
@@ -12,7 +13,7 @@ test('hero renders approved copy and snail', async ({ page }) => {
 });
 
 test('hero snail has idle animation on desktop', async ({ page }) => {
-  await page.goto('/amamus/');
+  await page.goto(withBase('/'));
   const antennae = page.locator('.hero-snail .antennae');
   await expect(antennae).toHaveCSS('animation-name', /sway/);
 });

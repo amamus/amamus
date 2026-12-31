@@ -2,7 +2,7 @@
 
 The **amamus iocum** website is a fully static Astro build (`output: 'static'`, output directory `dist/`) published on **GitHub Pages via GitHub Actions**. There is no server to maintain: pushing to `main` builds and deploys the site.
 
-- Published URL (until a custom domain is configured): **<https://amamus.github.io/amamus/>**
+- Published URL: **<https://amamus.net/>** (custom domain, served from the domain root; the old project URL `https://amamus.github.io/amamus/` redirects there)
 - Workflow: [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)
 - CI on pull requests: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 
@@ -28,22 +28,25 @@ No `gh-pages` branch or `GITHUB_TOKEN` secret setup is needed: the workflow uses
 - **push to `main`** touching any of: `src/**`, `public/**`, `scripts/**`, `docs/brand/**`, `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts`, `tests/**`, `.github/workflows/deploy-pages.yml`
 - **manual `workflow_dispatch`** (Actions tab → "Deploy to GitHub Pages" → "Run workflow")
 
-The workflow's `build` job (ubuntu-latest, Node 26) runs `npm ci` → `npm run check` → `npm run lint` → `npm run build` → `npm test` (build first, so the build-output tests run), then `actions/configure-pages@v5` and `actions/upload-pages-artifact@v3` with `path: ./dist`. The `deploy` job then publishes the artifact with `actions/deploy-pages@v4` into the `github-pages` environment. Expect the first deploy to take a few minutes; watch the **Actions** tab for progress and the deployed URL.
+The workflow's `build` job (ubuntu-latest, Node 26) runs `npm ci` → `npm run check` → `npm run lint` → `npm run build` → `npm test` (build first, so the build-output tests run), then `actions/configure-pages@v5` and `actions/upload-pages-artifact@v3` with `path: ./dist`. The `deploy` job then publishes the artifact with `actions/deploy-pages@v4` into the `github-pages` environment. Finally the `smoke` job runs `scripts/smoke-production.mjs` against the live origin: it verifies that referenced CSS/JS/font/icon assets load with HTTP 200 **and appropriate MIME types**, that canonical/OG/sitemap/robots URLs match the configured origin, and that no stale project-URL references remain (bounded retries accommodate Pages propagation). A red smoke job means the deployment is broken even if the HTML returns 200 — see the 2026-12-31 incident note below. Watch the **Actions** tab for progress.
 
 Pull requests and pushes to non-`main` branches run `.github/workflows/ci.yml` instead: `npm run check`, `npm run lint`, `npm run lint:workflows`, `npm run build`, `npm test`, `npm run check:links`, then an e2e job (`npx playwright install --with-deps chromium`, `npm run test:e2e`, `npm run audit:a11y`). CI never deploys.
 
-## URL and base path
+## URL and base path (single source of truth)
 
-- `siteUrl` = `https://amamus.github.io`, `base` = `/amamus/` in [`src/config/site.config.ts`](../src/config/site.config.ts) (mirrored as `site`/`base` in [`astro.config.mjs`](../astro.config.mjs)).
-- Result: the site is served at **<https://amamus.github.io/amamus/>**, and every internal URL is base-prefixed automatically via `src/utils/paths.ts` (`withBase`/`absoluteUrl`) — never hard-code `/amamus/` anywhere else.
+- `siteUrl` = `https://amamus.net`, `base` = `/` in [`src/config/site.config.ts`](../src/config/site.config.ts) — the **single source of truth**. [`astro.config.mjs`](../astro.config.mjs) **imports** this file for `site`/`base` (a unit test, `tests/unit/configSync.test.ts`, fails if the build config ever hardcodes them again), every internal URL derives via `src/utils/paths.ts` (`withBase`/`absoluteUrl`), and `robots.txt`/`sitemap.xml` are generated endpoints that read the same values.
+- Result: the site is served at **<https://amamus.net/>** from the domain root. `public/CNAME` (containing `amamus.net`) is copied into `dist/` so the custom domain stays pinned in every deployed artifact.
+- **Incident 2026-12-31 (root cause of the no-CSS outage):** the site was previously built with `site: 'https://amamus.github.io'` + `base: '/amamus/'` as duplicated literals. When the custom domain was attached, Pages served the artifact from the domain root while the HTML still referenced `/amamus/…` asset paths, which 404'd — zero CSS/JS/fonts. The fix migrated the config to the SSOT above and added regression tests (`tests/build/domainMigration.test.ts`, `tests/e2e/assets.spec.ts`) plus the post-deploy smoke job so this class of drift fails CI instead of production. Historical documents under `docs/superpowers/` and `docs/verification/` are dated snapshots of the project-URL era and intentionally unchanged.
 - To roll back, re-run the `deploy` job of a previous successful workflow run in the Actions tab, or revert the commit on `main` and push.
 
-## Custom domain (optional)
+## Custom domain (active: amamus.net)
+
+The custom domain is **already configured and live** (2026-11-22): DNS points at GitHub Pages, **Settings → Pages → Custom domain** is set to `amamus.net`, HTTPS is enforced, and `public/CNAME` pins the domain in the artifact. The procedure below is kept for reference or a future domain change:
 
 1. **DNS**: at your DNS provider, point the domain at GitHub Pages. For an apex domain (`example.com`) use ALIAS/ANAME if supported, otherwise the A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. For a subdomain (`www.example.com`) add a CNAME record pointing to `amamus.github.io`.
-2. **Repo setting**: **Settings → Pages → Custom domain** — enter the domain and save. GitHub verifies DNS and provisions a TLS certificate automatically. (Optionally also add a `public/CNAME` file containing the domain; Astro copies `public/` into `dist/`.)
-3. **Config**: set `siteUrl` in `src/config/site.config.ts` to `https://<your-domain>` and — if the site is served from the domain root — set `base` to `'/'`. Update `site` (and `base` if changed) in `astro.config.mjs` to match. All canonical/OG/sitemap URLs follow automatically.
-4. **Push to `main`** — the workflow rebuilds and redeploys with the new URLs. Enable **Enforce HTTPS** in Settings → Pages once the certificate is active.
+2. **Repo setting**: **Settings → Pages → Custom domain** — enter the domain and save. GitHub verifies DNS and provisions a TLS certificate automatically. Keep `public/CNAME` in sync with the domain (Astro copies `public/` into `dist/`).
+3. **Config**: set `siteUrl` in `src/config/site.config.ts` to `https://<your-domain>` and — if the site is served from the domain root — set `base` to `'/'`. `astro.config.mjs` imports the same file, so no second edit is needed; all canonical/OG/sitemap/robots URLs follow automatically.
+4. **Push to `main`** — the workflow rebuilds, redeploys, and the smoke job verifies the live result. Enable **Enforce HTTPS** in Settings → Pages once the certificate is active.
 
 ## GitHub Pages limits and constraints (relevant to this site)
 

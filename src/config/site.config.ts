@@ -1,7 +1,10 @@
 /**
  * Single source of truth for site-wide configuration.
- * - Change `siteUrl` when a custom domain is configured (base stays '/amamus/' on GitHub Pages;
- *   if a custom domain serves the site at the root, change `base` to '/' as well).
+ * - `siteUrl`/`base` are the SINGLE SOURCE OF TRUTH for the canonical origin and
+ *   base path: astro.config.mjs imports this file, all internal URLs derive via
+ *   src/utils/paths.ts, and the test infrastructure reads the same values.
+ *   Production: https://amamus.net served from the domain root (custom domain on
+ *   GitHub Pages, pinned in the deployed artifact by public/CNAME).
  * - If `contact.email` is ever set back to `null`, the Contact section renders a
  *   clearly non-working placeholder state (publication blocker) instead of a contact.
  */
@@ -18,8 +21,8 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  siteUrl: 'https://amamus.github.io',
-  base: '/amamus/',
+  siteUrl: 'https://amamus.net',
+  base: '/',
   lang: 'en',
   name: 'amamus iocum',
   tagline: 'Take the future seriously. Enjoy the journey.',
