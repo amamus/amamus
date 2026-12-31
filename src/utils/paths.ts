@@ -2,8 +2,9 @@ import { siteConfig } from '../config/site.config';
 
 /**
  * URL helpers. All internal URLs on the site MUST go through these functions
- * so the GitHub Pages base ('/amamus/') is applied exactly once — never
- * hard-code the base anywhere else.
+ * so the configured base (siteConfig.base, currently '/' for the amamus.net
+ * custom domain) is applied exactly once — never hard-code the base anywhere
+ * else.
  */
 
 function normalizeBase(base: string): string {

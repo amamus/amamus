@@ -86,7 +86,9 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
       expect(tag).toContain('type="font/woff2"');
       expect(tag).toContain('crossorigin');
       const href = /href="([^"]+)"/.exec(tag)?.[1] ?? '';
-      expect(href.startsWith(withBase('/'))).toBe(true); // /amamus/
+      // inside the built assets directory under the configured base
+      // (meaningful at base '/': a stale /amamus/ prefix would fail here)
+      expect(href.startsWith(withBase('/_astro/'))).toBe(true);
       expect(href.endsWith('.woff2')).toBe(true);
     }
   });
@@ -95,7 +97,7 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
     const h = html();
     const cssLinks = [...h.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1] ?? '');
     expect(cssLinks.length).toBeGreaterThan(0);
-    for (const href of cssLinks) expect(href.startsWith(withBase('/'))).toBe(true);
+    for (const href of cssLinks) expect(href.startsWith(withBase('/_astro/'))).toBe(true);
     const cssFiles = readdirSync('dist/_astro').filter((f) => f.endsWith('.css'));
     expect(cssFiles.length).toBeGreaterThan(0);
     const css = cssFiles.map((f) => readFileSync(join('dist/_astro', f), 'utf8')).join('\n');
@@ -180,8 +182,8 @@ describe.skipIf(!distReady)('home sections (Task 8)', () => {
   it('renders the footer with base-prefixed legal links and the copyright line', () => {
     const h = html();
     expect(h).toContain('<footer');
-    expect(h).toContain(`href="${withBase('/impressum/')}"`); // /amamus/impressum/
-    expect(h).toContain(`href="${withBase('/datenschutz/')}"`); // /amamus/datenschutz/
+    expect(h).toContain(`href="${withBase('/impressum/')}"`);
+    expect(h).toContain(`href="${withBase('/datenschutz/')}"`);
     expect(h).toContain(`© ${new Date().getFullYear()} ${siteConfig.name}`);
     expect(h).toContain(siteConfig.tagline);
   });

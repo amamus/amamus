@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:4321/amamus/> — the dev server runs on Astro's default port 4321 and serves the site under the `/amamus/` base path.
+Then open <http://localhost:4321/> — the dev server runs on Astro's default port 4321 and serves the site from the domain root (`base: '/'`).
 
 ## Scripts
 
@@ -36,7 +36,7 @@ All commands below exist in `package.json`:
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Astro dev server (<http://localhost:4321/amamus/>) |
+| `npm run dev` | Start the Astro dev server (<http://localhost:4321/>) |
 | `npm run build` | Static build into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
 | `npm run check` | Type-check the project (`astro check`) |
@@ -89,10 +89,10 @@ The site deploys automatically to GitHub Pages from `main` via [`.github/workflo
 ## Project structure
 
 ```
-├── astro.config.mjs          # Astro config: site, base '/amamus/', static output into dist/
+├── astro.config.mjs          # Astro config: imports site/base from site.config.ts, static output into dist/
 ├── package.json              # scripts and dependencies
-├── public/                   # favicons, robots.txt, og-image.png (served as-is)
-├── scripts/                  # brand-assets.mjs, lint-workflows.mjs
+├── public/                   # favicons, CNAME, og-image.png (served as-is; robots.txt is a generated endpoint)
+├── scripts/                  # brand-assets.mjs, lint-workflows.mjs, smoke-production.mjs
 ├── src/
 │   ├── assets/brand/         # SVG masters: snail logos, og-image
 │   ├── components/           # Astro components (Header, Hero, sections, LegalBlocker, …)

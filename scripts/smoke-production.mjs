@@ -13,7 +13,7 @@
  *   - the legal pages, sitemap and robots.txt are reachable and consistent.
  *
  * Bounded retries accommodate GitHub Pages deployment propagation: the whole
- * check suite is retried up to SMOKE_ATTEMPTS times (default 6) with
+ * check suite is retried up to SMOKE_ATTEMPTS times (default 10) with
  * SMOKE_DELAY_MS between attempts (default 15000 ms). Exit 0 only when every
  * check passes; exit 1 with the collected problems otherwise.
  *
@@ -36,7 +36,7 @@ const CONFIG_ORIGIN = (siteConfigSrc.match(/siteUrl:\s*'([^']+)'/)?.[1] ?? 'http
 // caught the 2026-12-31 incident (deployment origin drifted from config).
 const ORIGIN = (process.env.SMOKE_BASE_URL ?? CONFIG_ORIGIN).replace(/\/$/, '');
 
-const ATTEMPTS = Number(process.env.SMOKE_ATTEMPTS ?? 6);
+const ATTEMPTS = Number(process.env.SMOKE_ATTEMPTS ?? 10);
 const DELAY_MS = Number(process.env.SMOKE_DELAY_MS ?? 15_000);
 
 const MIME_BY_EXT = [
