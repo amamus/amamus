@@ -2,7 +2,7 @@
 
 amamus iocum builds digital products, invests in promising ideas, and thinks ahead — because a better future should give us more freedom to enjoy life. Take the future seriously. Enjoy the journey.
 
-This repository is the source of the **amamus iocum** corporate website: a fast, privacy-friendly static site built with [Astro](https://astro.build) and published on GitHub Pages at **<https://amamus.net/>** (custom domain, served from the domain root).
+This repository is the source of the **amamus iocum** website — a private, non-commercial initiative presenting personal interests, ideas and projects: a fast, privacy-friendly static site built with [Astro](https://astro.build) and published on GitHub Pages at **<https://amamus.net/>** (custom domain, served from the domain root).
 
 ## Brand
 
@@ -57,15 +57,13 @@ All commands below exist in `package.json`:
 All site-wide settings live in [`src/config/site.config.ts`](src/config/site.config.ts) — the single source of truth:
 
 - `siteUrl` / `base` — canonical origin and base path, the **single source of truth**. Currently `https://amamus.net` + `/` (custom domain at the domain root, pinned in the artifact by `public/CNAME`). `astro.config.mjs` **imports** this file for `site`/`base` (guarded by `tests/unit/configSync.test.ts`), all internal URLs derive via `src/utils/paths.ts`, and the test infrastructure reads the same values — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-- `contact.email` — currently `postmaster@amamus.net` (owner-provided). While it is `null`, the Contact section on the home page renders a clearly non-working placeholder instead of a contact address — see [docs/LEGAL-BLOCKERS.md](docs/LEGAL-BLOCKERS.md).
-- `legal.impressumPublished` / `legal.privacyPublished` — both currently `false`. The legal pages carry visible `PUBLICATION BLOCKER` markers until their required fields are filled in.
+- `contact.email` — currently `postmaster@amamus.net` (owner-provided). While it is `null`, the Contact section on the home page renders a clearly non-working placeholder instead of a contact address.
 
 The build itself is configured in `astro.config.mjs`: fully static output into `dist/`, stylesheets and assets never inlined (required for the strict CSP).
 
 ## Editing content
 
 - Home page copy (hero, "What we do", philosophy, about, contact) lives in [`src/content/home.ts`](src/content/home.ts).
-- The legal pages are Markdown files with frontmatter: [`src/content/legal/impressum.md`](src/content/legal/impressum.md) and [`src/content/legal/datenschutz.md`](src/content/legal/datenschutz.md). Fields with `value: null` render as visible `PUBLICATION BLOCKER` markers — never fill them with invented data (see [docs/LEGAL-BLOCKERS.md](docs/LEGAL-BLOCKERS.md)).
 - UI strings are in `src/config/i18n.ts`; global styles and the brand palette in `src/styles/`; internal URLs must go through `src/utils/paths.ts` so the base path is applied exactly once.
 
 ## Testing and verification
@@ -95,27 +93,27 @@ The site deploys automatically to GitHub Pages from `main` via [`.github/workflo
 ├── scripts/                  # brand-assets.mjs, lint-workflows.mjs, smoke-production.mjs
 ├── src/
 │   ├── assets/brand/         # SVG masters: snail logos, og-image
-│   ├── components/           # Astro components (Header, Hero, sections, LegalBlocker, …)
+│   ├── components/           # Astro components (Header, Hero, sections, …)
 │   ├── config/               # site.config.ts (single source of truth), i18n.ts
-│   ├── content/              # home.ts (home copy) + legal/*.md (impressum, datenschutz)
+│   ├── content/              # home.ts (home copy)
 │   ├── layouts/              # BaseLayout.astro (head, CSP meta, self-hosted fonts)
-│   ├── pages/                # index, impressum, datenschutz, 404, sitemap.xml
+│   ├── pages/                # index, 404, sitemap.xml, robots.txt (generated endpoints)
 │   ├── scripts/              # client-side scroll reveal
 │   ├── styles/               # tokens.css (brand palette), global.css
-│   └── utils/                # paths, seo (CSP), legal, validateConfig
+│   └── utils/                # paths, seo (CSP), validateConfig
 ├── tests/                    # unit/, e2e/ (Playwright), build/, scripts/ (lighthouse, link checker)
 ├── docs/
 │   ├── DEPLOYMENT.md         # GitHub Pages setup + custom domain
-│   ├── LEGAL-BLOCKERS.md     # open publication blockers and how to resolve them
-│   ├── PRIVACY.md            # privacy facts of this site
+│   ├── LEGAL-CONSIDERATIONS.md # statutory considerations reported to the owner
+│   ├── PRIVACY.md            # technical privacy facts of this site
 │   ├── brand/                # logo-reference.png (approved logo copy)
 │   └── verification/         # committed audit evidence + README index
 └── .github/workflows/        # ci.yml (PR/push checks), deploy-pages.yml (Pages deploy)
 ```
 
-## Publication blockers
+## Legal notes
 
-The site is **not yet legally complete**: the contact email is configured (`postmaster@amamus.net`), but 6 legally required Impressum fields and the Datenschutzerklärung's legal-review sections are still open and render as visible `PUBLICATION BLOCKER` markers / draft banner. Do not present the site as legally complete until these are resolved — [docs/LEGAL-BLOCKERS.md](docs/LEGAL-BLOCKERS.md) lists the exact missing fields and where to fill them in.
+amamus iocum is a **private, non-commercial initiative**, not an incorporated company or commercial service provider; the site presents personal interests, ideas and projects. The former Impressum/Datenschutzerklärung pages and publication-blocker infrastructure were removed in 2026-12-31. Potential remaining statutory considerations (privacy information, commercial-activity assessment, public git history) are documented for the owner in [docs/LEGAL-CONSIDERATIONS.md](docs/LEGAL-CONSIDERATIONS.md).
 
 ## Privacy
 
