@@ -18,13 +18,19 @@ describe('withBase', () => {
 });
 
 describe('absoluteUrl', () => {
-  it('builds canonical absolute URL', () => {
-    expect(absoluteUrl('/impressum/', 'https://amamus.github.io', '/amamus/')).toBe(
-      'https://amamus.github.io/amamus/impressum/'
+  it('builds canonical absolute URL for an explicit alternative origin+base (function-level coverage)', () => {
+    expect(absoluteUrl('/impressum/', 'https://example.com', '/amamus/')).toBe(
+      'https://example.com/amamus/impressum/'
     );
-    expect(absoluteUrl('/', 'https://amamus.github.io/', '/amamus/')).toBe('https://amamus.github.io/amamus/');
+    expect(absoluteUrl('/', 'https://example.com/', '/amamus/')).toBe('https://example.com/amamus/');
   });
-  it('defaults to siteConfig', () => {
-    expect(absoluteUrl('/')).toBe('https://amamus.github.io/amamus/');
+  it('handles the root base', () => {
+    expect(absoluteUrl('/impressum/', 'https://example.com', '/')).toBe('https://example.com/impressum/');
+    expect(withBase('/impressum/', '/')).toBe('/impressum/');
+    expect(withBase('/', '/')).toBe('/');
+  });
+  it('defaults to siteConfig (production: https://amamus.net at the domain root)', () => {
+    expect(absoluteUrl('/')).toBe('https://amamus.net/');
+    expect(absoluteUrl('/impressum/')).toBe('https://amamus.net/impressum/');
   });
 });
