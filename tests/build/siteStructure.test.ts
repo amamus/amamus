@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { siteConfig } from '../../src/config/site.config';
 
 /**
  * Post-removal site-structure regression tests (2026-12-31).
@@ -70,7 +71,7 @@ describe.skipIf(!distReady)('site structure after legal-infrastructure removal',
   it('sitemap lists exactly the home page', () => {
     const xml = readFileSync('dist/sitemap.xml', 'utf8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? '');
-    expect(locs).toEqual(['https://amamus.net/']);
+    expect(locs).toEqual([`${siteConfig.siteUrl}/`]);
   });
 
   it('home page is still English with the brand title', () => {

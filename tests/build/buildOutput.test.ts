@@ -182,7 +182,7 @@ describe.skipIf(!distReady)('home sections (Task 8)', () => {
 describe.skipIf(!distReady)('404, robots, sitemap', () => {
   const read = (p: string) => readFileSync(p, 'utf8');
 
-it('dist/404.html exists, is noindex and links back to the home page', () => {
+  it('dist/404.html exists, is noindex and links back to the home page', () => {
     expect(existsSync('dist/404.html')).toBe(true);
     const h = read('dist/404.html');
     expect(h).toContain('This page wandered off.');
