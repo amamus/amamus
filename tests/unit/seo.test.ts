@@ -12,13 +12,13 @@ describe('pageTitle', () => {
 
 describe('canonical', () => {
   it('builds the absolute canonical URL for a path', () => {
-    expect(canonical('/impressum/')).toBe('https://amamus.github.io/amamus/impressum/');
+    expect(canonical('/impressum/')).toBe('https://amamus.net/impressum/');
   });
 });
 
 describe('ogImageUrl', () => {
-  it('points at the base-prefixed og-image', () => {
-    expect(ogImageUrl().endsWith('/amamus/og-image.png')).toBe(true);
+  it('points at the production og-image', () => {
+    expect(ogImageUrl()).toBe('https://amamus.net/og-image.png');
   });
 });
 
