@@ -26,9 +26,4 @@ test.describe('viewports', () => {
     await page.screenshot({ path: `${OUT}/${testInfo.project.name}-home.png` });
     await page.screenshot({ path: `${OUT}/${testInfo.project.name}-home-full.png`, fullPage: true });
   });
-
-  test('impressum screenshot is captured', async ({ page }, testInfo) => {
-    await page.goto(withBase('/impressum/'));
-    await page.screenshot({ path: `${OUT}/${testInfo.project.name}-impressum.png`, fullPage: true });
-  });
 });

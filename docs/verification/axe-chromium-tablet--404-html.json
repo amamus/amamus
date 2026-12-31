@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-31T21:00:58.553Z",
+  "timestamp": "2026-12-31T21:35:15.730Z",
   "url": "http://localhost:4321/404.html",
   "toolOptions": {
     "runOnly": {
@@ -1946,7 +1946,7 @@
           "impact": null,
           "html": "<p data-astro-cid-ibpinaeu=\"\">Like the snail, some paths lead nowhere. Let’s get back to solid ground.</p>",
           "target": [
-            "p:nth-child(3)"
+            ".not-found > p:nth-child(3)"
           ]
         },
         {
@@ -2021,7 +2021,7 @@
           "impact": null,
           "html": "<a href=\"/#about\" data-astro-cid-jo6i4kqk=\"\">About</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(1) > a[href$=\"/#about\"]"
+            "a[href$=\"/#about\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2046,7 +2046,7 @@
           "impact": null,
           "html": "<a href=\"/#what-we-do\" data-astro-cid-jo6i4kqk=\"\">What we do</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(2) > a[href$=\"/#what-we-do\"]"
+            "a[href$=\"/#what-we-do\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2071,7 +2071,7 @@
           "impact": null,
           "html": "<a href=\"/#philosophy\" data-astro-cid-jo6i4kqk=\"\">Philosophy</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(3) > a[href$=\"/#philosophy\"]"
+            "a[href$=\"/#philosophy\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2096,57 +2096,7 @@
           "impact": null,
           "html": "<a href=\"/#contact\" data-astro-cid-jo6i4kqk=\"\">Contact</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(4) > a[href$=\"/#contact\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#fff7e6",
-                "bgColor": "#0a2463",
-                "contrastRatio": 13.62,
-                "fontSize": "12.9pt (17.1948px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.62"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<a href=\"/impressum/\" data-astro-cid-jo6i4kqk=\"\">Impressum</a>",
-          "target": [
-            "a[href$=\"impressum/\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#fff7e6",
-                "bgColor": "#0a2463",
-                "contrastRatio": 13.62,
-                "fontSize": "12.9pt (17.1948px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.62"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<a href=\"/datenschutz/\" data-astro-cid-jo6i4kqk=\"\">Datenschutz</a>",
-          "target": [
-            "a[href$=\"datenschutz/\"]"
+            "a[href$=\"/#contact\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2651,7 +2601,7 @@
           "impact": null,
           "html": "<a href=\"/#about\" data-astro-cid-jo6i4kqk=\"\">About</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(1) > a[href$=\"/#about\"]"
+            "a[href$=\"/#about\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2677,7 +2627,7 @@
           "impact": null,
           "html": "<a href=\"/#what-we-do\" data-astro-cid-jo6i4kqk=\"\">What we do</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(2) > a[href$=\"/#what-we-do\"]"
+            "a[href$=\"/#what-we-do\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2703,7 +2653,7 @@
           "impact": null,
           "html": "<a href=\"/#philosophy\" data-astro-cid-jo6i4kqk=\"\">Philosophy</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(3) > a[href$=\"/#philosophy\"]"
+            "a[href$=\"/#philosophy\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -2729,59 +2679,7 @@
           "impact": null,
           "html": "<a href=\"/#contact\" data-astro-cid-jo6i4kqk=\"\">Contact</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(4) > a[href$=\"/#contact\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "focusable-no-name",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element is not in tab order or has accessible text"
-            }
-          ],
-          "impact": null,
-          "html": "<a href=\"/impressum/\" data-astro-cid-jo6i4kqk=\"\">Impressum</a>",
-          "target": [
-            "a[href$=\"impressum/\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "focusable-no-name",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element is not in tab order or has accessible text"
-            }
-          ],
-          "impact": null,
-          "html": "<a href=\"/datenschutz/\" data-astro-cid-jo6i4kqk=\"\">Datenschutz</a>",
-          "target": [
-            "a[href$=\"datenschutz/\"]"
+            "a[href$=\"/#contact\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         }
       ]
@@ -2836,24 +2734,6 @@
           "html": "<ul data-astro-cid-jo6i4kqk=\"\">",
           "target": [
             ".footer-nav > ul"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "only-listitems",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List element only has direct children that are allowed inside <li> elements"
-            }
-          ],
-          "impact": null,
-          "html": "<ul class=\"legal-links\" data-astro-cid-jo6i4kqk=\"\"><li data-astro-cid-jo6i4kqk=\"\"><a href=\"/impressum/\" data-astro-cid-jo6i4kqk=\"\">Impressum</a></li><li data-astro-cid-jo6i4kqk=\"\"><a href=\"/datenschutz/\" data-astro-cid-jo6i4kqk=\"\">Datenschutz</a></li></ul>",
-          "target": [
-            ".legal-links"
           ]
         }
       ]
@@ -3016,42 +2896,6 @@
           "html": "<li data-astro-cid-jo6i4kqk=\"\"><a href=\"/#contact\" data-astro-cid-jo6i4kqk=\"\">Contact</a></li>",
           "target": [
             ".footer-nav > ul > li:nth-child(4)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-astro-cid-jo6i4kqk=\"\"><a href=\"/impressum/\" data-astro-cid-jo6i4kqk=\"\">Impressum</a></li>",
-          "target": [
-            ".legal-links > li:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-astro-cid-jo6i4kqk=\"\"><a href=\"/datenschutz/\" data-astro-cid-jo6i4kqk=\"\">Datenschutz</a></li>",
-          "target": [
-            ".legal-links > li:nth-child(2)"
           ]
         }
       ]
@@ -3370,7 +3214,7 @@
           "impact": null,
           "html": "<a href=\"/#about\" data-astro-cid-jo6i4kqk=\"\">About</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(1) > a[href$=\"/#about\"]"
+            "a[href$=\"/#about\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -3391,7 +3235,7 @@
           "impact": null,
           "html": "<a href=\"/#what-we-do\" data-astro-cid-jo6i4kqk=\"\">What we do</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(2) > a[href$=\"/#what-we-do\"]"
+            "a[href$=\"/#what-we-do\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -3412,7 +3256,7 @@
           "impact": null,
           "html": "<a href=\"/#philosophy\" data-astro-cid-jo6i4kqk=\"\">Philosophy</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(3) > a[href$=\"/#philosophy\"]"
+            "a[href$=\"/#philosophy\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         },
         {
@@ -3433,49 +3277,7 @@
           "impact": null,
           "html": "<a href=\"/#contact\" data-astro-cid-jo6i4kqk=\"\">Contact</a>",
           "target": [
-            ".footer-nav > ul > li:nth-child(4) > a[href$=\"/#contact\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<a href=\"/impressum/\" data-astro-cid-jo6i4kqk=\"\">Impressum</a>",
-          "target": [
-            "a[href$=\"impressum/\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<a href=\"/datenschutz/\" data-astro-cid-jo6i4kqk=\"\">Datenschutz</a>",
-          "target": [
-            "a[href$=\"datenschutz/\"]"
+            "a[href$=\"/#contact\"][data-astro-cid-jo6i4kqk=\"\"]"
           ]
         }
       ]

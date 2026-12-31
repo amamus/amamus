@@ -2,9 +2,11 @@ import { siteConfig } from '../config/site.config';
 import { absoluteUrl } from './paths';
 
 /**
- * SEO helpers. Structured data is emitted as schema.org microdata in the
- * markup (see BaseLayout), not as a JSON-LD script tag, so the CSP below can
- * stay strict (no 'unsafe-inline').
+ * SEO helpers. No structured data is emitted: a JSON-LD <script> tag would
+ * conflict with the strict CSP below (script-src 'self', no 'unsafe-inline'),
+ * and schema.org Organization markup would misrepresent this private,
+ * non-commercial initiative. If verified structured data is ever added,
+ * it must respect the CSP.
  */
 
 /** `<title>` content: brand name alone, or "Page · amamus iocum". */

@@ -26,11 +26,7 @@ const BASE_URL = `http://localhost:${PORT}`;
 // same regex-read pattern as tests/scripts/check-links.mjs.
 const siteConfigSrc = readFileSync(join(ROOT, 'src/config/site.config.ts'), 'utf8');
 const BASE = (siteConfigSrc.match(/base:\s*'([^']+)'/)?.[1]) ?? '/';
-const ROUTES = [
-  { path: `${BASE}`, slug: 'home' },
-  { path: `${BASE}impressum/`, slug: 'impressum' },
-  { path: `${BASE}datenschutz/`, slug: 'datenschutz' },
-];
+const ROUTES = [{ path: `${BASE}`, slug: 'home' }];
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 const TARGETS = { performance: 95, accessibility: 100, 'best-practices': 95, seo: 95 };
 

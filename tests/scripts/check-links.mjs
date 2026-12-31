@@ -9,9 +9,10 @@
  *     ('/' -> index.html, '/x/' -> x/index.html, '/x' -> x.html or x/index.html,
  *     relative refs resolve against the containing HTML file);
  *   - fails on ANY external http(s) src/href unless it is on a meta-only
- *     element that browsers never fetch: <link rel="canonical"> and
- *     <link itemprop="..."> (schema.org microdata). og:/twitter: URLs live in
- *     content= attributes and are never checked here.
+ *     element that browsers never fetch: <link rel="canonical"> (and,
+ *     tolerated for forward-compatibility, <link itemprop="..."> — the site
+ *     currently emits no microdata). og:/twitter: URLs live in content=
+ *     attributes and are never checked here.
  *
  * Fragments (#id), mailto:/tel: and other non-http schemes are skipped.
  *
@@ -74,7 +75,7 @@ function isMetaOnlyExternal(tag, attrs) {
   if (tag !== 'link') return false;
   const rel = (attrs.rel ?? '').toLowerCase();
   if (rel.split(/\s+/).includes('canonical')) return true;
-  if (attrs.itemprop !== undefined) return true; // schema.org microdata
+  if (attrs.itemprop !== undefined) return true; // tolerated; no microdata is emitted today
   return false;
 }
 
@@ -137,7 +138,7 @@ for (const file of pages) {
 }
 
 console.log(`check-links: ${pages.length} pages, ${refCount} href/src refs checked (base ${BASE})`);
-console.log(`  internal refs resolved against dist/ OK; ${externalAllowed} meta-only external refs allowlisted (canonical/microdata)`);
+console.log(`  internal refs resolved against dist/ OK; ${externalAllowed} meta-only external refs allowlisted (canonical)`);
 
 if (errors.length > 0) {
   console.error(`\ncheck-links: FAILED — ${errors.length} problem(s):`);

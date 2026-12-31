@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { parse } from 'yaml';
 import { join } from 'node:path';
 import { CSP_POLICY } from '../../src/utils/seo';
 import { withBase } from '../../src/utils/paths';
@@ -40,16 +39,6 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
     expect(h).toContain('property="og:locale" content="en_US"');
     expect(h).toContain(`property="og:site_name" content="${siteConfig.name}"`);
     expect(h).toContain('name="twitter:card" content="summary_large_image"');
-  });
-
-  it('has schema.org Organization microdata with only verified facts', () => {
-    const h = html();
-    expect(h).toContain('itemscope');
-    expect(h).toContain('itemtype="https://schema.org/Organization"');
-    expect(h).toContain('itemprop="name"');
-    expect(h).toContain('amamus iocum');
-    expect(h).toContain('itemprop="url"');
-    expect(h).toContain('itemprop="logo"');
   });
 
   it('has no inline scripts or styles (strict CSP compatible)', () => {
@@ -108,11 +97,10 @@ describe.skipIf(!distReady)('BaseLayout head', () => {
     expect(woff2.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('starts the body with the skip link, then the microdata block', () => {
+  it('starts the body with the skip link and emits no structured data', () => {
     const h = html();
     expect(h).toMatch(/<a class="skip-link" href="#main">/);
-    const body = h.slice(h.indexOf('<body'));
-    expect(body.indexOf('class="skip-link"')).toBeLessThan(body.indexOf('itemscope'));
+    expect(h).not.toContain('itemscope');
   });
 
   it('references only same-origin assets (CSP-safe)', () => {
@@ -172,62 +160,26 @@ describe.skipIf(!distReady)('home sections (Task 8)', () => {
       expect(h).toContain(siteConfig.contact.email);
       expect(h).not.toContain('contact-placeholder');
     } else {
-      // publication blocker state: placeholder note, no mailto anywhere
+      // email-null state: placeholder note, no mailto anywhere
       expect(h).toContain('contact-placeholder');
       expect(h).toContain(esc(home.contact.placeholder));
       expect(h).not.toContain('mailto:');
     }
   });
 
-  it('renders the footer with base-prefixed legal links and the copyright line', () => {
+  it('renders the footer with the anchor nav and the copyright line (no legal links)', () => {
     const h = html();
     expect(h).toContain('<footer');
-    expect(h).toContain(`href="${withBase('/impressum/')}"`);
-    expect(h).toContain(`href="${withBase('/datenschutz/')}"`);
+    expect(h).toContain('class="footer-nav"');
+    expect(h).not.toContain('/impressum');
+    expect(h).not.toContain('/datenschutz');
     expect(h).toContain(`© ${new Date().getFullYear()} ${siteConfig.name}`);
     expect(h).toContain(siteConfig.tagline);
   });
 });
 
-describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => {
+describe.skipIf(!distReady)('404, robots, sitemap', () => {
   const read = (p: string) => readFileSync(p, 'utf8');
-
-  it('dist/impressum/index.html exists, is German, has blockers and the right canonical', () => {
-    expect(existsSync('dist/impressum/index.html')).toBe(true);
-    const h = read('dist/impressum/index.html');
-    expect(h).toContain('<html lang="de"');
-    expect(h).toContain('PUBLICATION BLOCKER');
-    expect(h).toContain('legal-blocker');
-    expect(h).toContain('legal-draft-banner');
-    expect(h).toContain(`href="${siteConfig.siteUrl}/impressum/"`);
-    // footer legal links are wired on the legal pages too
-    expect(h).toContain(`href="${withBase('/impressum/')}"`);
-    expect(h).toContain(`href="${withBase('/datenschutz/')}"`);
-  });
-
-  it('dist/datenschutz/index.html exists, is German, has the draft banner and the right canonical', () => {
-    expect(existsSync('dist/datenschutz/index.html')).toBe(true);
-    const h = read('dist/datenschutz/index.html');
-    expect(h).toContain('<html lang="de"');
-    expect(h).toContain('legal-draft-banner');
-    expect(h).toContain(`href="${siteConfig.siteUrl}/datenschutz/"`);
-    // factual statements true of this site
-    expect(h).toContain('GitHub Pages');
-  });
-
-  it('impressum renders one PUBLICATION BLOCKER per missing required field', () => {
-    const h = read('dist/impressum/index.html');
-    const blockers = h.match(/PUBLICATION BLOCKER:/g) ?? [];
-    // Expected count is derived from the frontmatter (null fields), so it
-    // stays in sync as the owner fills in verified data.
-    const raw = readFileSync('src/content/legal/impressum.md', 'utf8');
-    const fm = parse(raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '');
-    const missing = (fm.sections as { fields: { value: unknown }[] }[])
-      .flatMap((s) => s.fields)
-      .filter((f) => f.value === null).length;
-    expect(blockers.length).toBe(missing);
-    expect(missing).toBeGreaterThan(0); // page is still a draft until all fields are filled
-  });
 
   it('dist/404.html exists, is noindex and links back to the home page', () => {
     expect(existsSync('dist/404.html')).toBe(true);
@@ -237,22 +189,15 @@ describe.skipIf(!distReady)('legal pages, 404, robots, sitemap (Task 9)', () => 
     expect(h).toContain(`href="${withBase('/')}"`); // site root
   });
 
-  it('dist/sitemap.xml is valid XML with exactly the 3 absolute URLs', () => {
+  it('dist/sitemap.xml is valid XML with exactly the home URL', () => {
     expect(existsSync('dist/sitemap.xml')).toBe(true);
     const xml = read('dist/sitemap.xml');
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
     expect(xml.trim().endsWith('</urlset>')).toBe(true);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.sort()).toEqual(
-      [
-        `${siteConfig.siteUrl}/`,
-        `${siteConfig.siteUrl}/impressum/`,
-        `${siteConfig.siteUrl}/datenschutz/`,
-      ].sort()
-    );
-    expect(new Set(locs).size).toBe(3); // no duplicates
-    expect((xml.match(/<url>/g) ?? []).length).toBe(3);
+    expect(locs).toEqual([`${siteConfig.siteUrl}/`]);
+    expect((xml.match(/<url>/g) ?? []).length).toBe(1);
     for (const m of xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
       expect(m[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }

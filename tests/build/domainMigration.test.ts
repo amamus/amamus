@@ -81,19 +81,14 @@ describe.skipIf(!distReady)('custom-domain migration (https://amamus.net, base /
     expect(missing).toEqual([]);
   });
 
-  it('canonical, Open Graph and microdata URLs reference https://amamus.net', () => {
+  it('canonical and Open Graph URLs reference https://amamus.net', () => {
     const home = readFileSync('dist/index.html', 'utf8');
     expect(home).toContain(`<link rel="canonical" href="${PRODUCTION_ORIGIN}/"`);
     expect(home).toContain(`property="og:url" content="${PRODUCTION_ORIGIN}/"`);
     expect(home).toContain(`property="og:image" content="${PRODUCTION_ORIGIN}/og-image.png"`);
     expect(home).toContain(`name="twitter:image" content="${PRODUCTION_ORIGIN}/og-image.png"`);
-    expect(home).toContain(`itemprop="url" href="${PRODUCTION_ORIGIN}/"`);
-    expect(home).toContain(`itemprop="logo" href="${PRODUCTION_ORIGIN}/favicon.svg"`);
-
-    const impressum = readFileSync('dist/impressum/index.html', 'utf8');
-    expect(impressum).toContain(`<link rel="canonical" href="${PRODUCTION_ORIGIN}/impressum/"`);
-    const datenschutz = readFileSync('dist/datenschutz/index.html', 'utf8');
-    expect(datenschutz).toContain(`<link rel="canonical" href="${PRODUCTION_ORIGIN}/datenschutz/"`);
+    // no structured data is emitted (private initiative, strict CSP) — see siteStructure.test.ts
+    expect(home).not.toContain('itemscope');
   });
 
   it('sitemap and robots.txt reference https://amamus.net', () => {

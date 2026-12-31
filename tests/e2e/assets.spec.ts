@@ -21,7 +21,7 @@ import { withBase } from '../../src/utils/paths';
  */
 const ROUTES = process.env.E2E_ROUTES
   ? process.env.E2E_ROUTES.split(',').map((r) => r.trim())
-  : ['/', '/impressum/', '/datenschutz/'].map((p) => withBase(p));
+  : ['/'].map((p) => withBase(p));
 
 for (const route of ROUTES) {
   test(`assets load and apply on ${route}`, async ({ page }) => {

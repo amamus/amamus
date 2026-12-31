@@ -1,10 +1,10 @@
 ---
 /**
  * Footer — navy band with the reversed stacked logo (snail-reversed.svg +
- * wordmark, light-on-dark), the section anchor nav, the legal links
- * (base-prefixed via withBase) and the copyright line with the current year
- * and the tagline. All text is cream/white on navy (contrast >= 4.5:1); the
- * .on-dark class switches the focus ring to the sun accent.
+ * wordmark, light-on-dark), the section anchor nav and the copyright line
+ * with the current year and the tagline. All text is cream/white on navy
+ * (contrast >= 4.5:1); the .on-dark class switches the focus ring to the
+ * sun accent.
  *
  * Like Header, the `path` prop decides hash-only anchors (home) vs
  * base-prefixed ones (any other page).
@@ -47,10 +47,6 @@ const year = new Date().getFullYear();
         }
       </ul>
     </nav>
-    <ul class="legal-links">
-      <li><a href={withBase('/impressum/')}>{t('en', 'footer.impressum')}</a></li>
-      <li><a href={withBase('/datenschutz/')}>{t('en', 'footer.datenschutz')}</a></li>
-    </ul>
     <p class="copyright">© {year} {siteConfig.name} — {siteConfig.tagline}</p>
   </div>
 </footer>

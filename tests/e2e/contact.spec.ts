@@ -5,7 +5,7 @@ import { siteConfig } from '../../src/config/site.config';
 /**
  * Task 8/13 — contact section contract, derived from siteConfig.contact.email:
  *   - email set  → exactly one working mailto button, no placeholder note
- *   - email null → PUBLICATION BLOCKER placeholder (role="note", dashed
+ *   - email null → clearly non-working placeholder (role="note", dashed
  *     border) and zero mailto links / forms — never a fake contact channel.
  */
 const email = siteConfig.contact.email;

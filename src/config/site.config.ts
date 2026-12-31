@@ -6,7 +6,7 @@
  *   Production: https://amamus.net served from the domain root (custom domain on
  *   GitHub Pages, pinned in the deployed artifact by public/CNAME).
  * - If `contact.email` is ever set back to `null`, the Contact section renders a
- *   clearly non-working placeholder state (publication blocker) instead of a contact.
+ *   clearly non-working placeholder state instead of a contact address.
  */
 export interface SiteConfig {
   siteUrl: string;
@@ -17,7 +17,6 @@ export interface SiteConfig {
   description: string;
   brand: { themeColor: string };
   contact: { email: string | null };
-  legal: { impressumPublished: boolean; privacyPublished: boolean };
 }
 
 export const siteConfig: SiteConfig = {
@@ -33,7 +32,4 @@ export const siteConfig: SiteConfig = {
   brand: { themeColor: '#0A2463' },
   // Verified contact address provided by the owner on 2026-11-22.
   contact: { email: 'postmaster@amamus.net' },
-  // Still drafts: some Impressum fields are null (PUBLICATION BLOCKER markers)
-  // and the Datenschutzerklärung has TEMPLATE sections pending legal review.
-  legal: { impressumPublished: false, privacyPublished: false },
 };

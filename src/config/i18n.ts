@@ -1,10 +1,11 @@
 /**
- * UI label dictionary. English ('en') for the launch pages, German ('de') for
- * the legal pages (Task 9). All user-facing strings live here so components
- * stay language-agnostic.
+ * UI label dictionary. English ('en') — the site's single language. All
+ * user-facing strings live here so components stay language-agnostic.
+ * (The German dictionary that existed for the removed legal pages was
+ * deleted with them; re-add a language here if the site is localized.)
  */
 
-export type Lang = 'en' | 'de';
+export type Lang = 'en';
 
 export interface Dict {
   nav: {
@@ -17,8 +18,6 @@ export interface Dict {
   navLabel: string;
   footer: {
     ariaLabel: string;
-    impressum: string;
-    datenschutz: string;
   };
 }
 
@@ -34,23 +33,6 @@ export const dict: Record<Lang, Dict> = {
     navLabel: 'Main',
     footer: {
       ariaLabel: 'Footer',
-      impressum: 'Impressum',
-      datenschutz: 'Datenschutz',
-    },
-  },
-  de: {
-    nav: {
-      about: 'Über uns',
-      whatWeDo: 'Was wir tun',
-      philosophy: 'Philosophie',
-      contact: 'Kontakt',
-    },
-    skipLink: 'Zum Hauptinhalt springen',
-    navLabel: 'Hauptnavigation',
-    footer: {
-      ariaLabel: 'Fußzeile',
-      impressum: 'Impressum',
-      datenschutz: 'Datenschutz',
     },
   },
 };

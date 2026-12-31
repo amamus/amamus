@@ -1,5 +1,7 @@
 # Verification evidence
 
+**Latest capture: 2026-12-31 (second capture, branch `remove/legal-infrastructure`)** — after the legal-infrastructure removal the site is a single page plus 404: fresh axe reports for `/` and `/404.html` only, a fresh `lighthouse-2026-12-31T21-35-16-645Z-home.*` report (100/100/96/100), and regenerated home screenshots (desktop/tablet/mobile) confirming the design without legal links. Artifacts depicting the removed legal pages (impressum/datenschutz screenshots, axe and Lighthouse reports from earlier captures) are kept below as **historical records** of the previous site structure.
+
 Committed artifacts from the latest verification runs. **Latest capture: 2026-12-31** (branch `fix/custom-domain-amamus-net`, root-path build for `https://amamus.net`): fresh `axe-*.json` (routes now `/`, `/impressum/`, `/datenschutz/`, `/404.html` — the home-route slug is empty, e.g. `axe-chromium-desktop--.json`), fresh `lighthouse-2026-12-31T21-00-59-978Z-*` reports (100/100/96/100 on all routes), and regenerated viewport screenshots confirming the design at the domain root. The 2026-11-22 artifacts below are kept as historical evidence of the project-URL era. Regenerate any of them with the commands below — every command exists in `package.json`.
 
 Previous capture: **2026-11-22**, branch `feat/amamus-website`, HEAD at the time: `1fd0218`.

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { withBase } from '../../src/utils/paths';
 
-const ROUTES = ['/', '/impressum/', '/datenschutz/', '/404.html'].map((p) => withBase(p));
+const ROUTES = ['/', '/404.html'].map((p) => withBase(p));
 
 /**
  * The site must be fully self-hosted: every subresource (scripts, styles,
