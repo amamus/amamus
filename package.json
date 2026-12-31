@@ -19,7 +19,8 @@
     "audit:a11y": "playwright test tests/e2e/a11y.spec.ts",
     "audit:lighthouse": "node tests/scripts/lighthouse.mjs",
     "check:links": "node tests/scripts/check-links.mjs",
-    "assets:brand": "node scripts/brand-assets.mjs"
+    "assets:brand": "node scripts/brand-assets.mjs",
+    "smoke:production": "node scripts/smoke-production.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13",

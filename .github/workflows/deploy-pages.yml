@@ -55,3 +55,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Post-deployment verification against the live production origin.
+  # HTTP 200 on the HTML alone is not sufficient: the smoke test checks that
+  # referenced CSS/JS/font/icon assets load with appropriate MIME types and
+  # that no stale project-URL references remain (2026-12-31 incident).
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: node scripts/smoke-production.mjs
