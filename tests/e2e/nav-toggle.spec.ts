@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { withBase } from '../../src/utils/paths';
 
 /**
  * Task 6 — header navigation toggle behaviour (section-independent).
@@ -24,7 +25,7 @@ const NAV = [
 test.describe('header navigation', () => {
   test('desktop shows inline nav with all anchors, menu button hidden', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/amamus/');
+    await page.goto(withBase('/'));
     for (const item of NAV) {
       // Scoped to the header nav ("Main"): the footer added a second nav
       // landmark with the same links in Task 8.
@@ -37,7 +38,7 @@ test.describe('header navigation', () => {
 
   test('mobile menu: button toggles, aria-expanded, Esc closes, focus returns', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/amamus/');
+    await page.goto(withBase('/'));
     const btn = page.getByRole('button', { name: /menu/i });
     await expect(btn).toBeVisible();
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
@@ -53,7 +54,7 @@ test.describe('header navigation', () => {
 
   test('keyboard: Enter opens menu, activating a link closes it', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/amamus/');
+    await page.goto(withBase('/'));
     const btn = page.getByRole('button', { name: /menu/i });
     await btn.focus();
     await page.keyboard.press('Enter');
@@ -68,7 +69,7 @@ test.describe('header navigation', () => {
   });
 
   test('focus indicator is visible', async ({ page }) => {
-    await page.goto('/amamus/');
+    await page.goto(withBase('/'));
     await page.keyboard.press('Tab'); // skip link first
     const skip = page.locator('.skip-link');
     await expect(skip).toBeFocused();

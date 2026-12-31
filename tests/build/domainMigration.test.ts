@@ -42,7 +42,7 @@ function collectHtml(dir: string): string[] {
 
 /** Map a root-relative URL path to a file inside dist/. Returns null if missing. */
 function resolveInDist(urlPath: string): string | null {
-  const clean = urlPath.split('#')[0].split('?')[0];
+  const clean = (urlPath.split('#')[0] ?? '').split('?')[0] ?? '';
   if (!clean.startsWith('/')) return null;
   const noTrail = clean.endsWith('/') ? clean.slice(0, -1) : clean;
   const candidates =
