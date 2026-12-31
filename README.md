@@ -2,7 +2,7 @@
 
 amamus iocum builds digital products, invests in promising ideas, and thinks ahead — because a better future should give us more freedom to enjoy life. Take the future seriously. Enjoy the journey.
 
-This repository is the source of the **amamus iocum** corporate website: a fast, privacy-friendly static site built with [Astro](https://astro.build) and published on GitHub Pages at <https://amamus.github.io/amamus/>.
+This repository is the source of the **amamus iocum** corporate website: a fast, privacy-friendly static site built with [Astro](https://astro.build) and published on GitHub Pages at **<https://amamus.net/>** (custom domain, served from the domain root).
 
 ## Brand
 
@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Then open <http://localhost:4321/amamus/> — the dev server runs on Astro's default port 4321 and serves the site under the `/amamus/` base path.
+Then open <http://localhost:4321/> — the dev server runs on Astro's default port 4321 and serves the site from the domain root (`base: '/'`).
 
 ## Scripts
 
@@ -36,7 +36,7 @@ All commands below exist in `package.json`:
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Astro dev server (<http://localhost:4321/amamus/>) |
+| `npm run dev` | Start the Astro dev server (<http://localhost:4321/>) |
 | `npm run build` | Static build into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
 | `npm run check` | Type-check the project (`astro check`) |
@@ -49,13 +49,14 @@ All commands below exist in `package.json`:
 | `npm run audit:a11y` | axe-core WCAG 2.2 AA audit; writes reports to `docs/verification/` |
 | `npm run audit:lighthouse` | Lighthouse audit of the built site; writes reports to `docs/verification/` |
 | `npm run check:links` | Crawl `dist/` and fail on any broken internal link |
+| `npm run smoke:production` | Post-deployment smoke test against the live site (asset MIME types, canonical URLs, no stale project-URL refs) |
 | `npm run assets:brand` | Regenerate favicon/OG PNGs from the SVG masters (`scripts/brand-assets.mjs`) |
 
 ## Configuration
 
 All site-wide settings live in [`src/config/site.config.ts`](src/config/site.config.ts) — the single source of truth:
 
-- `siteUrl` / `base` — canonical origin and base path. Currently `https://amamus.github.io` + `/amamus/`, so the site is published at <https://amamus.github.io/amamus/>. For a custom domain, set `siteUrl` to that domain (and `base` to `/` if the site is served from the domain root) — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). `astro.config.mjs` mirrors `site`/`base` for the build.
+- `siteUrl` / `base` — canonical origin and base path, the **single source of truth**. Currently `https://amamus.net` + `/` (custom domain at the domain root, pinned in the artifact by `public/CNAME`). `astro.config.mjs` **imports** this file for `site`/`base` (guarded by `tests/unit/configSync.test.ts`), all internal URLs derive via `src/utils/paths.ts`, and the test infrastructure reads the same values — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - `contact.email` — currently `postmaster@amamus.net` (owner-provided). While it is `null`, the Contact section on the home page renders a clearly non-working placeholder instead of a contact address — see [docs/LEGAL-BLOCKERS.md](docs/LEGAL-BLOCKERS.md).
 - `legal.impressumPublished` / `legal.privacyPublished` — both currently `false`. The legal pages carry visible `PUBLICATION BLOCKER` markers until their required fields are filled in.
 
@@ -83,15 +84,15 @@ Committed evidence from the latest runs lives in [`docs/verification/`](docs/ver
 
 ## Deployment
 
-The site deploys automatically to GitHub Pages from `main` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) (Astro static build → `actions/configure-pages` → `actions/deploy-pages`). The one-time admin setup, the published URL, and the custom-domain procedure are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Until a custom domain is configured, the site is live at **<https://amamus.github.io/amamus/>**.
+The site deploys automatically to GitHub Pages from `main` via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) (Astro static build → `actions/configure-pages` → `actions/deploy-pages`), followed by a **post-deployment smoke test** against the live origin (`scripts/smoke-production.mjs`) that fails the workflow if assets do not load with correct MIME types or stale project-URL references remain. The setup, published URL, and domain procedure are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The site is live at **<https://amamus.net/>**.
 
 ## Project structure
 
 ```
-├── astro.config.mjs          # Astro config: site, base '/amamus/', static output into dist/
+├── astro.config.mjs          # Astro config: imports site/base from site.config.ts, static output into dist/
 ├── package.json              # scripts and dependencies
-├── public/                   # favicons, robots.txt, og-image.png (served as-is)
-├── scripts/                  # brand-assets.mjs, lint-workflows.mjs
+├── public/                   # favicons, CNAME, og-image.png (served as-is; robots.txt is a generated endpoint)
+├── scripts/                  # brand-assets.mjs, lint-workflows.mjs, smoke-production.mjs
 ├── src/
 │   ├── assets/brand/         # SVG masters: snail logos, og-image
 │   ├── components/           # Astro components (Header, Hero, sections, LegalBlocker, …)

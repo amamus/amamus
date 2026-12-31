@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { siteConfig } from './src/config/site.config';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -14,7 +15,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run build && npm run preview -- --port 4321 --strictPort',
-    url: 'http://localhost:4321/amamus/',
+    url: `http://localhost:4321${siteConfig.base}`,
     reuseExistingServer: false,
     timeout: 120_000,
   },

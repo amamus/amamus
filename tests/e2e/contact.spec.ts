@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { withBase } from '../../src/utils/paths';
 import { siteConfig } from '../../src/config/site.config';
 
 /**
@@ -10,7 +11,7 @@ import { siteConfig } from '../../src/config/site.config';
 const email = siteConfig.contact.email;
 
 test(`contact section renders the configured state (email ${email ? 'set' : 'null'})`, async ({ page }) => {
-  await page.goto('/amamus/');
+  await page.goto(withBase('/'));
   const contact = page.locator('#contact');
   await expect(contact).toBeVisible();
 
