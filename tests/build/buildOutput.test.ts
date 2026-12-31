@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { parse } from 'yaml';
 import { join } from 'node:path';
 import { CSP_POLICY } from '../../src/utils/seo';
 import { withBase } from '../../src/utils/paths';
